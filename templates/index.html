@@ -12,13 +12,18 @@
     <h1>Add BH</h1>
 
     <fieldset class="calc">
+        <legend>Add BH</legend>
         <label for="name">BH Name </label>
         <input type="text" id="name"><br>
+
+         <label for="rent">Rent </label>
+        <input type="number" id="rent" required><br>
        
         <label for="location">Location </label>
         <input type="text" id="location" required><br>
 
-        <legend>Gender</legend>
+        <fieldset>
+            <legend>GENDER</legend>
             <input type="radio" id="gender-male" name="gender" value="male">
             <label for="gender-male">Male</label>
 
@@ -26,11 +31,25 @@
             <label for="gender-female">Female</label>
 
             <input type="radio" id="gender-both" name="gender" value="both">
-            <label for="gender-both">Both Male and Female</label>
+            <label for="gender-both">Both</label>
             <br>
+        </fieldset>
 
-        <label for="rent">Rent </label>
-        <input type="number" id="rent" required><br>
+        <fieldset>
+            <legend>PERKS</legend>
+            <input type="checkbox" id="wifi" name="perks">
+            <label for="wifi">Has Wifi</label><br>
+
+            <input type="checkbox" id="curfew" name="perks">
+            <label for="curfew">No curfew</label><br>
+
+            <input type="checkbox" id="visitors" name="perks">
+            <label for="visitors">Allow Visitors</label><br>
+
+            <input type="checkbox" id="aircon" name="perks">
+            <label for="aircon">Has Wifi</label><br>
+
+        </fieldset>
 
 
         <button onclick="add_bh('ADD')">Add BH</button><br>

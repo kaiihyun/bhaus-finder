@@ -8,13 +8,25 @@ async function add_bh(operation) {
     let location = document.getElementById("location").value;
     let genderrr = document.querySelector('input[name="gender"]:checked');
     let gender = genderrr ? genderrr.value : "";
+
+    let perks = Array.from(
+        document.querySelectorAll('input[name="perks"]:checked')
+    ).map(item=>item.id)
     
+
+    const parameters = new URLSearchParams({
+        operation,
+        name,
+        location,
+        rent,
+        gender,
+        perks: JSON.stringify(perks),
+       
+    })
   
     
     //call python
-    const response = await fetch(
-        `/update_data?name=${name}&rent=${rent}&location=${location}&gender=${gender}&operation=${operation}`
-    )
+    const response = await fetch(`/update_data?${parameters}`)
 
     //get result
     const res = await response.json();

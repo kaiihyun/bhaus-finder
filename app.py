@@ -2,12 +2,13 @@ from flask import Flask, request, jsonify, render_template
 app = Flask(__name__) #ask application creation
 
 import csv
+import json
 
 #FUNCTIONS =============================================================
-def addbh(name, location, gender, rent):
+def addbh(name, location, gender, rent, perks):
     with open("data.csv", "a", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow([name, location, gender, rent])
+        writer.writerow([name, location, gender, rent, perks])
 
 
 
@@ -23,15 +24,18 @@ def home():
 @app.route("/update_data", methods=["GET"])
 def update_data():
     success = False
+
+    #get the data from js parameters
     name = str(request.args.get("name"))
     location = str(request.args.get("location"))
     gender = str(request.args.get("gender"))
     rent = float(request.args.get("rent"))
     operation = str(request.args.get("operation"))
+    perks = json.loads(request.args.get("perks", "[]"))
 
 
     if operation == "ADD":
-        addbh(name, location, gender, rent)
+        addbh(name, location, gender, rent, perks)
         success = True
 
 
