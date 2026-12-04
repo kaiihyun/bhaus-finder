@@ -1,0 +1,16 @@
+body {
+   background-color: bisque; 
+}
+
+.calc {
+    align-content: center;
+    padding: auto auto;
+    width: 50%;
+    
+}
+.calc input, label, button{
+   margin-bottom: 0.5rem;
+}
+.calc button {
+    width: 5rem;
+}
