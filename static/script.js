@@ -21,6 +21,7 @@ async function add_bh(operation) {
         rent,
         gender,
         perks: JSON.stringify(perks),
+        rating
        
     })
   

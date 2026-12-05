@@ -5,10 +5,10 @@ import csv
 import json
 
 #FUNCTIONS =============================================================
-def addbh(name, location, gender, rent, perks):
+def addbh(name, location, gender, rent, perks, rating):
     with open("data.csv", "a", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow([name, location, gender, rent, perks])
+        writer.writerow([name, location, gender, rent, perks, rating])
 
 
 
@@ -32,10 +32,11 @@ def update_data():
     rent = float(request.args.get("rent"))
     operation = str(request.args.get("operation"))
     perks = json.loads(request.args.get("perks", "[]"))
+    rating = (request.args.get("rating"))
 
 
     if operation == "ADD":
-        addbh(name, location, gender, rent, perks)
+        addbh(name, location, gender, rent, perks, rating)
         success = True
 
 
