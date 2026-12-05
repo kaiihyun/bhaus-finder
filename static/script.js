@@ -8,6 +8,8 @@ async function add_bh(operation) {
     let location = document.getElementById("location").value;
     let genderrr = document.querySelector('input[name="gender"]:checked');
     let gender = genderrr ? genderrr.value : "";
+    let rating = document.getElementById("rating").value;
+    let desc = document.getElementById("desc").value;
 
     let perks = Array.from(
         document.querySelectorAll('input[name="perks"]:checked')
@@ -21,7 +23,8 @@ async function add_bh(operation) {
         rent,
         gender,
         perks: JSON.stringify(perks),
-        rating
+        rating,
+        desc
        
     })
   
@@ -44,7 +47,10 @@ async function add_bh(operation) {
             res.added.name + " " +
             res.added.rent + " " +
             res.added.location + " " +
-            res.added.gender;
+            res.added.gender + " " +
+            res.added.perks + " " +
+            res.added.rating + " " +
+            res.added.desc;
         
     }
        

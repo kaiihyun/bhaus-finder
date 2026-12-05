@@ -1,13 +1,21 @@
 body {
-   background-color: bisque; 
+   background-color: black; 
+   color: lime;
 }
 
-.calc {
+fieldset {
     align-content: center;
     padding: auto auto;
     width: 50%;
-    
+    border: 0px;
 }
+
+input{
+    background-color: #111111;
+    border: 0px;
+    color:whitesmoke
+}
+
 .calc input, label, button{
    margin-bottom: 0.5rem;
 }

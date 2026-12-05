@@ -33,6 +33,7 @@ def update_data():
     operation = str(request.args.get("operation"))
     perks = json.loads(request.args.get("perks", "[]"))
     rating = (request.args.get("rating"))
+    desc = str(request.args.get("desc"))
 
 
     if operation == "ADD":
@@ -47,7 +48,10 @@ def update_data():
             "name": name,
             "rent": rent,
             "location": location,
-            "gender": gender
+            "gender": gender,
+            "perks": perks,
+            "rating": rating,
+            "desc": desc
         }
     })
 
