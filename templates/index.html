@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhaus Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Bhaus Finder <small>within 5 km of MSU-IIT</small></h1>
+
+  <section class="controls">
+    <input type="text" id="search" placeholder="Search name, location, or address...">
+    <select id="sort-by">
+      <option value="">Sort by...</option>
+      <option value="5">Price</option>
+      <option value="3">Distance</option>
+      <option value="10">Rating</option>
+    </select>
+    <select id="sort-dir">
+      <option value="asc">Low to high</option>
+      <option value="desc">High to low</option>
+    </select>
+    <label>Max distance (km)
+      <input type="number" id="max-distance" min="0" max="5" step="0.5" value="5">
+    </label>
+    <label><input type="checkbox" id="f-wifi"> Wifi</label>
+    <label><input type="checkbox" id="f-aircon"> Aircon</label>
+    <label><input type="checkbox" id="f-visitors"> Visitors</label>
+  </section>
+
+  <div id="map"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th><th>Location</th><th>Address</th><th>Distance (km)</th>
+        <th>Gender</th><th>Price (per month)</th><th>Wifi</th>
+        <th>No curfew</th><th>Visitors</th><th>Aircon</th><th>Rating</th>
+        <th>Description</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="bh-body"></tbody>
+  </table>
+  <p id="empty-msg" hidden>No boarding houses match your search.</p>
+
+  <h2>Add BH</h2>
+  <p class="hint">Tip: click the map to fill in the latitude and longitude.</p>
+  <form id="add-form">
+    <input type="text" id="a-name" placeholder="BH name" required>
+    <input type="text" id="a-location" placeholder="Location (e.g. Tibanga)" required>
+    <input type="text" id="a-address" placeholder="Address" required>
+    <input type="number" id="a-distance" placeholder="Distance (km)" min="0" max="5" step="0.1" required>
+    <select id="a-gender" required>
+      <option value="">Gender</option>
+      <option>Male</option><option>Female</option><option>Both</option>
+    </select>
+    <input type="number" id="a-rent" placeholder="Price per month" min="0" required>
+    <input type="number" id="a-rating" placeholder="Rating 1-5" min="1" max="5" step="0.1" required>
+    <input type="number" id="a-lat" placeholder="Latitude" step="any">
+    <input type="number" id="a-lng" placeholder="Longitude" step="any">
+    <textarea id="a-desc" placeholder="Short description" rows="2" cols="40"></textarea>
+    <label><input type="checkbox" id="a-wifi"> Wifi</label>
+    <label><input type="checkbox" id="a-curfew"> No curfew</label>
+    <label><input type="checkbox" id="a-visitors"> Visitors</label>
+    <label><input type="checkbox" id="a-aircon"> Aircon</label>
+    <button type="submit">Add BH</button>
+  </form>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
