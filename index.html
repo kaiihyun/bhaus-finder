@@ -1,182 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BH Finder | Boarding Houses Near IIT, Iligan</title>
-  <meta name="description" content="Find boarding houses near MSU-IIT in Iligan City. Compare monthly rent, curfew, and amenities." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#top" class="logo">BH<span>Finder</span></a>
-      <nav>
-        <a href="#listings">Browse</a>
-        <button id="open-add-nav" type="button" class="nav-cta">+ Add listing</button>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BH Finder | Boarding Houses Near IIT, Iligan</title>
+    <meta
+      name="description"
+      content="Find boarding houses near MSU-IIT in Iligan City. Compare monthly rent, curfew, and amenities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="#top" class="logo">BH<span>Finder</span></a>
+        <nav>
+          <a href="#listings">Browse</a>
+          <button id="open-add-nav" type="button" class="nav-cta">
+            + Add listing
+          </button>
+        </nav>
+      </div>
+    </header>
 
-  <section class="hero" id="top">
-    <div class="container hero-content">
-      <div class="hero-text">
-<h1>Find a boarding house near IIT</h1>
-<p>Compare monthly rent, curfew, and amenities in Iligan City before you visit.</p>
+    <section class="hero" id="top">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Find a boarding house near IIT</h1>
+          <p>
+            Compare monthly rent, curfew, and amenities in Iligan City before
+            you visit.
+          </p>
 
-        <div class="filter-bar">
-          <div class="field field-search">
-            <label for="search-input">Search</label>
-            <input type="text" id="search-input" placeholder="Name, street, or barangay" autocomplete="off" />
+          <div class="filter-bar">
+            <div class="field field-search">
+              <label for="search-input">Search</label>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Name, street, or barangay"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="type-filter">Tenant</label>
+              <select id="type-filter">
+                <option value="all">Anyone</option>
+                <option value="Female">Female only</option>
+                <option value="Male">Male only</option>
+                <option value="BOTH">Both</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="price-filter">Max rent (₱)</label>
+              <input
+                type="number"
+                id="price-filter"
+                placeholder="e.g. 3000"
+                min="0"
+                step="500"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="field">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select">
+                <option value="default">Newest added</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating-desc">Top rated</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="type-filter">Tenant</label>
-            <select id="type-filter">
-              <option value="all">Anyone</option>
-              <option value="Female">Female only</option>
-              <option value="Male">Male only</option>
-              <option value="BOTH">Both</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="price-filter">Max rent (₱)</label>
-            <input type="number" id="price-filter" placeholder="e.g. 3000" min="0" step="500" inputmode="numeric" />
-          </div>
-          <div class="field">
-            <label for="sort-select">Sort by</label>
-            <select id="sort-select">
-              <option value="default">Newest added</option>
-              <option value="price-asc">Price: low to high</option>
-              <option value="price-desc">Price: high to low</option>
-              <option value="rating-desc">Top rated</option>
-            </select>
-          </div>
+
+          <div
+            class="chip-row"
+            id="amenity-chips"
+            aria-label="Filter by amenities"
+          ></div>
         </div>
 
-        <div class="chip-row" id="amenity-chips" aria-label="Filter by amenities"></div>
-      </div>
-
-      <div class="hero-image">
-        <img src="src/newalab.jpg" alt="MSU-IIT campus" />
-      </div>
-    </div>
-  </section>
-
-  <main id="listings" class="container main-section">
-    <div class="results-header">
-      <div>
-<h2>Available boarding houses</h2>
-        <span id="results-count" aria-live="polite">Showing 0 listings</span>
-      </div>
-      <div class="results-actions">
-        <button id="reset-btn" type="button" class="btn-secondary">Clear filters</button>
-        <button id="open-add-btn" type="button" class="btn-primary btn-inline">+ Add boarding house</button>
-      </div>
-    </div>
-
-    <div id="listing-container" class="listing-grid"></div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">BH Finder · Boarding houses in Iligan City</div>
-  </footer>
-
-  <!-- Details modal -->
-  <div id="details-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Boarding house details">
-    <div class="modal-content modal-wide">
-      <button id="close-modal" class="close-btn" aria-label="Close details">&times;</button>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- Add / Edit modal -->
-  <div id="form-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
-    <div class="modal-content">
-      <button id="close-form-modal" class="close-btn" aria-label="Close form">&times;</button>
-      <h2 id="form-modal-title">Add boarding house</h2>
-      <form id="bhaus-form" class="bhaus-form">
-        <input type="hidden" id="bhaus-id" />
-
-        <div class="form-group">
-          <label for="bhaus-name">Boarding house name *</label>
-          <input type="text" id="bhaus-name" required placeholder="e.g., Greenview Student Residence" />
+        <div class="hero-image">
+          <img src="images/newalab.jpg" alt="MSU-IIT campus" />
         </div>
+      </div>
+    </section>
 
-        <div class="form-group">
-          <label for="bhaus-location">Location / street / barangay *</label>
-          <input type="text" id="bhaus-location" required placeholder="e.g., Tibanga, 3 mins walk from Main Gate" />
+    <main id="listings" class="container main-section">
+      <div class="results-header">
+        <div>
+          <h2>Available boarding houses</h2>
+          <span id="results-count" aria-live="polite">Showing 0 listings</span>
         </div>
+        <div class="results-actions">
+          <button id="reset-btn" type="button" class="btn-secondary">
+            Clear filters
+          </button>
+          <button
+            id="open-add-btn"
+            type="button"
+            class="btn-primary btn-inline">
+            + Add boarding house
+          </button>
+        </div>
+      </div>
 
-        <div class="form-row">
+      <div id="listing-container" class="listing-grid"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">BH Finder · Boarding houses in Iligan City</div>
+    </footer>
+
+    <!-- Details modal -->
+    <div
+      id="details-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Boarding house details">
+      <div class="modal-content modal-wide">
+        <button id="close-modal" class="close-btn" aria-label="Close details">
+          &times;
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Add / Edit modal -->
+    <div
+      id="form-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="form-modal-title"
+    >
+      <div class="modal-content">
+        <button id="close-form-modal" class="close-btn" aria-label="Close form">
+          &times;
+        </button>
+        <h2 id="form-modal-title">Add boarding house</h2>
+        <form id="bhaus-form" class="bhaus-form">
+          <input type="hidden" id="bhaus-id" />
+
           <div class="form-group">
-            <label for="bhaus-type">Tenant type *</label>
-            <select id="bhaus-type" required>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-              <option value="BOTH">Both</option>
-            </select>
+            <label for="bhaus-name">Boarding house name *</label>
+            <input
+              type="text"
+              id="bhaus-name"
+              required
+              placeholder="e.g., Greenview Student Residence"
+            />
           </div>
+
           <div class="form-group">
-            <label for="bhaus-price">Monthly rent (₱) *</label>
-            <input type="number" id="bhaus-price" required min="0" step="100" placeholder="e.g., 2500" />
+            <label for="bhaus-location">Location / street / barangay *</label>
+            <input
+              type="text"
+              id="bhaus-location"
+              required
+              placeholder="e.g., Tibanga, 3 mins walk from Main Gate"
+            />
           </div>
-        </div>
 
-        <div class="form-row">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bhaus-type">Tenant type *</label>
+              <select id="bhaus-type" required>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="BOTH">Both</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bhaus-price">Monthly rent (₱) *</label>
+              <input
+                type="number"
+                id="bhaus-price"
+                required
+                min="0"
+                step="100"
+                placeholder="e.g., 2500"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bhaus-curfew">Curfew *</label>
+              <input
+                type="text"
+                id="bhaus-curfew"
+                required
+                placeholder="e.g., 10:00 PM or None"
+              />
+            </div>
+            <div class="form-group">
+              <label for="bhaus-ratings">Rating (0–5) *</label>
+              <input
+                type="number"
+                id="bhaus-ratings"
+                required
+                min="0"
+                max="5"
+                step="0.1"
+                placeholder="e.g., 4.5"
+              />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label for="bhaus-curfew">Curfew *</label>
-            <input type="text" id="bhaus-curfew" required placeholder="e.g., 10:00 PM or None" />
-        </div>
-        <div class="form-group">
-            <label for="bhaus-ratings">Rating (0–5) *</label>
-            <input type="number" id="bhaus-ratings" required min="0" max="5" step="0.1" placeholder="e.g., 4.5" />
+            <label for="bhaus-contact">Contact person &amp; number *</label>
+            <input
+              type="text"
+              id="bhaus-contact"
+              required
+              placeholder="e.g., 0917-555-0101 (Ate Maria)"
+            />
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="bhaus-contact">Contact person &amp; number *</label>
-          <input type="text" id="bhaus-contact" required placeholder="e.g., 0917-555-0101 (Ate Maria)" />
-        </div>
-
-        <div class="form-group">
-          <label>Amenities</label>
-          <div id="amenities-checkboxes" class="checkbox-grid">
-            <label class="checkbox-item"><input type="checkbox" name="amenities" value="Free Wi-Fi" /><span>Free Wi-Fi</span></label>
-            <label class="checkbox-item"><input type="checkbox" name="amenities" value="Water & Electricity" /><span>Water &amp; Electricity</span></label>
-            <label class="checkbox-item"><input type="checkbox" name="amenities" value="Own Bathroom" /><span>Own Bathroom</span></label>
-            <label class="checkbox-item"><input type="checkbox" name="amenities" value="Kitchen" /><span>Kitchen</span></label>
-            <label class="checkbox-item"><input type="checkbox" name="amenities" value="Laundry Area" /><span>Laundry Area</span></label>
+          <div class="form-group">
+            <label>Amenities</label>
+            <div id="amenities-checkboxes" class="checkbox-grid">
+              <label class="checkbox-item"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Free Wi-Fi"
+                /><span>Free Wi-Fi</span></label
+              >
+              <label class="checkbox-item"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Water & Electricity"
+                /><span>Water &amp; Electricity</span></label
+              >
+              <label class="checkbox-item"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Own Bathroom"
+                /><span>Own Bathroom</span></label
+              >
+              <label class="checkbox-item"
+                ><input type="checkbox" name="amenities" value="Kitchen" /><span
+                  >Kitchen</span
+                ></label
+              >
+              <label class="checkbox-item"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Laundry Area"
+                /><span>Laundry Area</span></label
+              >
+            </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="bhaus-image">Image path</label>
-          <input type="text" id="bhaus-image" value="image/maingate.jpg" placeholder="image/maingate.jpg" />
-        </div>
+          <div class="form-group">
+            <label for="bhaus-image">Image path</label>
+            <input
+              type="text"
+              id="bhaus-image"
+              value="images/maingate.jpg"
+              placeholder="images/maingate.jpg"
+            />
+          </div>
 
-        <div class="form-actions">
-          <button type="submit" id="save-bhaus-btn" class="btn-primary">Save boarding house</button>
-          <button type="button" id="cancel-form-btn" class="btn-secondary">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-
-  <div id="confirm-modal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
-    <div class="modal-content modal-small">
-      <h3 id="confirm-text">Delete this listing?</h3>
-      <p id="confirm-detail" class="muted"></p>
-      <div class="modal-actions">
-        <button type="button" id="confirm-delete-btn" class="btn-danger">Delete</button>
-        <button type="button" id="confirm-cancel-btn" class="btn-secondary">Keep it</button>
+          <div class="form-actions">
+            <button type="submit" id="save-bhaus-btn" class="btn-primary">
+              Save boarding house
+            </button>
+            <button type="button" id="cancel-form-btn" class="btn-secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
     </div>
-  </div>
 
-  <script src="script.js"></script>
-</body>
+    <div
+      id="confirm-modal"
+      class="modal hidden"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-text"
+    >
+      <div class="modal-content modal-small">
+        <h3 id="confirm-text">Delete this listing?</h3>
+        <p id="confirm-detail" class="muted"></p>
+        <div class="modal-actions">
+          <button type="button" id="confirm-delete-btn" class="btn-danger">
+            Delete
+          </button>
+          <button type="button" id="confirm-cancel-btn" class="btn-secondary">
+            Keep it
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>

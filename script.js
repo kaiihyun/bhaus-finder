@@ -16,7 +16,7 @@ class BoardingHouse {
 }
 
 const ALLOWED_AMENITIES = ["Free Wi-Fi", "Water & Electricity", "Own Bathroom", "Kitchen", "Laundry Area"];
-        const DEFAULT_IMAGE = "image/maingate.jpg";
+        const DEFAULT_IMAGE = "images/maingate.jpg";
         const STORAGE_KEY = "bhausFinderListings_v6";
 
 
@@ -31,22 +31,22 @@ encodeURIComponent(
 );
 
 const defaultBoardingHouses = [
-        new BoardingHouse(1, "Greenview Student Residence", "Tibanga, 3 mins walk from Main Gate", "Female", 2500,
-                                  ["Free Wi-Fi", "Water & Electricity"], "10:00 PM", "0917-555-0101 (Ate Maria)", 4.2, "src/silahis.jpg"),
+  new BoardingHouse(1, "Greenview Student Residence", "Tibanga, 3 mins walk from Main Gate", "Female", 2500,
+                             ["Free Wi-Fi", "Water & Electricity"], "10:00 PM", "0917-555-0101 (Ate Maria)", 4.2, "images/silahis.jpg"),
   new BoardingHouse(2, "Santos Brothers Dormitory", "San Miguel Street, near the highway", "Male", 2000,
-                            ["Free Wi-Fi", "Kitchen", "Laundry Area"], "11:00 PM", "0918-555-0142 (Kuya Jun)", 3.2, "src/silahis.jpg"),
+                            ["Free Wi-Fi", "Kitchen", "Laundry Area"], "11:00 PM", "0918-555-0142 (Kuya Jun)", 3.2, "images/silahis.jpg"),
   new BoardingHouse(3, "Sunrise Suites & Boarding", "Pala-o, near the IIT back gate", "BOTH", 4500,
-                            ["Free Wi-Fi", "Own Bathroom", "Kitchen"], "None", "0920-555-0199 (Ms. Claire)", 4.6, "src/silahis.jpg"),
+                            ["Free Wi-Fi", "Own Bathroom", "Kitchen"], "None", "0920-555-0199 (Ms. Claire)", 4.6, "images/silahis.jpg"),
   new BoardingHouse(4, "Villa Esperanza Pad", "Poblacion, behind City Plaza", "Female", 3200,
-                            ["Free Wi-Fi", "Water & Electricity", "Kitchen"], "10:30 PM", "0917-555-0188 (Nanay Rosa)", 3.9, "src/silahis.jpg"),
+                            ["Free Wi-Fi", "Water & Electricity", "Kitchen"], "10:30 PM", "0917-555-0188 (Nanay Rosa)", 3.9, "images/silahis.jpg"),
   new BoardingHouse(5, "Mahayahay Scholars' Lodge", "Mahayahay, 5 mins by jeep to campus", "Male", 1800,
-                            ["Water & Electricity", "Laundry Area"], "10:00 PM", "0919-555-0123 (Kuya Ben)", 3.6, "src/silahis.jpg"),
+                            ["Water & Electricity", "Laundry Area"], "10:00 PM", "0919-555-0123 (Kuya Ben)", 3.6, "images/silahis.jpg"),
   new BoardingHouse(6, "Hinaplanon Garden Rooms", "Hinaplanon, along the main road", "BOTH", 3800,
-                            ["Free Wi-Fi", "Water & Electricity", "Own Bathroom", "Laundry Area"], "11:30 PM", "0921-555-0167 (Ate Lyn)", 4.4, "src/silahis.jpg"),
+                            ["Free Wi-Fi", "Water & Electricity", "Own Bathroom", "Laundry Area"], "11:30 PM", "0921-555-0167 (Ate Lyn)", 4.4, "images/silahis.jpg"),
   new BoardingHouse(7, "Tubod Student Haven", "Tubod, near the public market", "Female", 2800,
-                            ["Free Wi-Fi", "Kitchen", "Own Bathroom"], "9:30 PM", "0916-555-0155 (Mrs. Dela Cruz)", 4.0, "src/silahis.jpg"),
+                            ["Free Wi-Fi", "Kitchen", "Own Bathroom"], "9:30 PM", "0916-555-0155 (Mrs. Dela Cruz)", 4.0, "images/silahis.jpg"),
   new BoardingHouse(8, "Tibanga Budget Bunks", "Tibanga, 7 mins walk from Main Gate", "Male", 1500,
-                            ["Water & Electricity"], "None", "0930-555-0178 (Kuya Rey)", 2.8, "src/silahis.jpg")
+                            ["Water & Electricity"], "None", "0930-555-0178 (Kuya Rey)", 2.8, "images/silahis.jpg")
 ];
 
 /* ---------- Helpers ---------- */
@@ -188,7 +188,7 @@ function cardTemplate(bhaus) {
             <p class="card-meta">Curfew: ${esc(normalizeCurfew(bhaus.curfew))}</p>
             <div class="amenities-list">${amenities}</div>
             <div class="card-footer">
-            <button type="button" class="btn-primary" data-action="details" data-id="${bhaus.id}">View details</button>
+            
             <div class="card-actions">
             <button type="button" class="btn-secondary btn-sm" data-action="edit" data-id="${bhaus.id}">Edit</button>
             <button type="button" class="btn-danger btn-sm" data-action="delete" data-id="${bhaus.id}">Delete</button>
@@ -211,6 +211,9 @@ function renderListings(list) {
     }
     listingContainer.innerHTML = list.map(cardTemplate).join("");
 }
+
+
+
 
 /* ---------- Filter + sort ---------- */
 function filterListings() {
