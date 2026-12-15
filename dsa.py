@@ -1,6 +1,62 @@
 #AI-assisted, not vibe-voded
 from typing import Any
 
+ALLOWED_AMENITIES = [
+    "Free Wi-Fi",
+    "Water & Electricity",
+    "Own Bathroom",
+    "Kitchen",
+    "Laundry Area",
+]
+
+_ALLOWED_AMENITY_SET = set(ALLOWED_AMENITIES)
+
+
+def normalize_tenant_type(bh_type: str | None) -> str:
+    if not bh_type:
+        return "BOTH"
+    cleaned = str(bh_type).strip()
+    lower = cleaned.lower()
+    if lower in {"co-ed", "coed", "mixed", "male & female", "both"}:
+        return "BOTH"
+    if lower in {"female", "female only"}:
+        return "Female"
+    if lower in {"male", "male only"}:
+        return "Male"
+    return cleaned
+
+
+def normalize_curfew_text(curfew: str | None) -> str:
+    if not curfew:
+        return "None"
+    cleaned = (
+        str(curfew)
+        .replace("keycard access", "")
+        .replace("Keycard access", "")
+        .replace("()", "")
+        .strip()
+    )
+    return cleaned or "None"
+
+
+def normalize_amenity_list(amenities: Any) -> list[str]:
+    if not isinstance(amenities, list):
+        return []
+    mapped: set[str] = set()
+    for raw in amenities:
+        val = str(raw).strip().lower()
+        if "wi-fi" in val or "wifi" in val:
+            mapped.add("Free Wi-Fi")
+        elif "water" in val or "electric" in val:
+            mapped.add("Water & Electricity")
+        elif "bathroom" in val or "cr" in val.split():
+            mapped.add("Own Bathroom")
+        elif "kitchen" in val or "cooking" in val:
+            mapped.add("Kitchen")
+        elif "laundry" in val:
+            mapped.add("Laundry Area")
+    return [item for item in ALLOWED_AMENITIES if item in mapped]
+
 
 class Node:
     def __init__(self, data: dict[str, Any]):
@@ -93,7 +149,9 @@ def _merge(
     i = j = 0
 
     while i < len(left) and j < len(right):
-        condition = left[i][key] >= right[j][key] if reverse else left[i][key] <= right[j][key]
+        left_val = left[i].get(key, 0)
+        right_val = right[j].get(key, 0)
+        condition = left_val >= right_val if reverse else left_val <= right_val
         if condition:
             sorted_list.append(left[i])
             i += 1
@@ -109,33 +167,42 @@ def _merge(
 def linear_search(
     items: list[dict[str, Any]],
     query: str | None = None,
-    max_distance: int | None = None,
-    max_rent: int | None = None,
-    gender: str | None = None,
-    wifi: bool | None = None,
-    visitors: bool | None = None,
-    aircon: bool | None = None,
-    min_rating: int | None = None,
+    max_price: float | None = None,
+    bh_type: str | None = None,
+    amenities: list[str] | None = None,
+    min_rating: float | None = None,
 ) -> list[dict[str, Any]]:
     matches = []
+    q_clean = (query or "").strip().lower()
+    target_type = (
+        normalize_tenant_type(bh_type)
+        if bh_type and bh_type.strip().lower() not in {"", "all"}
+        else None
+    )
+    req_amenities = [a for a in normalize_amenity_list(amenities) if a in _ALLOWED_AMENITY_SET] if amenities else []
 
     for item in items:
-        if query and query.lower() not in item["name"].lower() and query.lower() not in item["location"].lower():
+        name_lower = item.get("_name_lower") or str(item.get("name", "")).lower()
+        loc_lower = item.get("_location_lower") or str(item.get("location", "")).lower()
+        if q_clean and q_clean not in name_lower and q_clean not in loc_lower:
             continue
-        if max_distance is not None and item["distance_from_school"] > max_distance:
+
+        if target_type is not None and item.get("type", "BOTH") != target_type:
             continue
-        if max_rent is not None and item["rent"] > max_rent:
+
+        if max_price is not None and item.get("price", 0.0) > max_price:
             continue
-        if gender is not None and item["gender"] != gender:
+
+        if min_rating is not None and item.get("ratings", 0.0) < min_rating:
             continue
-        if wifi is not None and item["wifi"] != wifi:
-            continue
-        if visitors is not None and item["visitors"] != visitors:
-            continue
-        if aircon is not None and item["aircon"] != aircon:
-            continue
-        if min_rating is not None and item["ratings"] < min_rating:
-            continue
+
+        if req_amenities:
+            item_amens = item.get("_amenities_set")
+            if item_amens is None:
+                item_amens = set(item.get("amenities", []))
+            if not all(req in item_amens for req in req_amenities):
+                continue
+
         matches.append(item)
 
     return matches
