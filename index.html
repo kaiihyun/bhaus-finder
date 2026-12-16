@@ -21,7 +21,6 @@
       <div class="container nav-content">
         <a href="#top" class="logo">BH<span>Finder</span></a>
         <nav>
-          <a href="#listings">Browse</a>
           <button id="open-add-nav" type="button" class="nav-cta">
             + Add listing
           </button>
@@ -64,7 +63,7 @@
                 id="price-filter"
                 placeholder="e.g. 3000"
                 min="0"
-                step="500"
+                step="any"
                 inputmode="numeric"
               />
             </div>
@@ -97,17 +96,6 @@
         <div>
           <h2>Available boarding houses</h2>
           <span id="results-count" aria-live="polite">Showing 0 listings</span>
-        </div>
-        <div class="results-actions">
-          <button id="reset-btn" type="button" class="btn-secondary">
-            Clear filters
-          </button>
-          <button
-            id="open-add-btn"
-            type="button"
-            class="btn-primary btn-inline">
-            + Add boarding house
-          </button>
         </div>
       </div>
 
@@ -184,8 +172,7 @@
                 type="number"
                 id="bhaus-price"
                 required
-                min="0"
-                step="100"
+                min="0.01" step="any"
                 placeholder="e.g., 2500"
               />
             </div>
@@ -194,35 +181,12 @@
           <div class="form-row">
             <div class="form-group">
               <label for="bhaus-curfew">Curfew *</label>
-              <input
-                type="text"
-                id="bhaus-curfew"
-                required
-                placeholder="e.g., 10:00 PM or None"
-              />
+              <select id="bhaus-curfew" required><option value="None">No curfew</option><option value="9:00 PM">9:00 PM</option><option value="10:00 PM">10:00 PM</option><option value="11:00 PM">11:00 PM</option><option value="12:00 AM">12:00 AM</option></select>
             </div>
             <div class="form-group">
-              <label for="bhaus-ratings">Rating (0–5) *</label>
-              <input
-                type="number"
-                id="bhaus-ratings"
-                required
-                min="0"
-                max="5"
-                step="0.1"
-                placeholder="e.g., 4.5"
-              />
+              <label for="bhaus-ratings">Rating (1–5) *</label>
+              <select id="bhaus-ratings" required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="bhaus-contact">Contact person &amp; number *</label>
-            <input
-              type="text"
-              id="bhaus-contact"
-              required
-              placeholder="e.g., 0917-555-0101 (Ate Maria)"
-            />
           </div>
 
           <div class="form-group">

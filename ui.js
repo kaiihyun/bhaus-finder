@@ -22,7 +22,6 @@ const TYPE_LABELS = { BOTH: "Male & Female", Female: "Female only", Male: "Male 
 const typeLabel = (t) => TYPE_LABELS[t] || t;
 const formatRating = (r) => (Number.isFinite(Number(r)) ? Number(r).toFixed(1) : "0.0");
 const formatPrice = (p) => `₱${Number(p).toLocaleString()}`;
-const extractPhone = (c) => (String(c).match(/\+?\d[\d\s-]{8,}\d/)?.[0] || "").replace(/[\s-]/g, "");
 
 /* ---------- Elements ---------- */
 const listingContainer = $("listing-container");
@@ -43,8 +42,7 @@ const confirmModal = $("confirm-modal");
 
 const f = {
   id: $("bhaus-id"), name: $("bhaus-name"), location: $("bhaus-location"), type: $("bhaus-type"),
-  price: $("bhaus-price"), curfew: $("bhaus-curfew"), ratings: $("bhaus-ratings"),
-  contact: $("bhaus-contact"), image: $("bhaus-image"),
+  price: $("bhaus-price"), curfew: $("bhaus-curfew"), ratings: $("bhaus-ratings"),  image: $("bhaus-image"),
 };
 const amenityBoxes = [...document.querySelectorAll('input[name="amenities"]')];
 
@@ -150,21 +148,10 @@ async function refresh() {
 }
 const refreshDebounced = debounce(refresh, 250);
 
-function resetFilters() {
-  searchInput.value = "";
-  typeFilter.value = "all";
-  priceFilter.value = "";
-  sortSelect.value = "default";
-  selectedAmenities.clear();
-  amenityChips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
-  refresh();
-}
-
 /* ---------- Details modal ---------- */
 function openDetails(id) {
   const b = listings.get(id);
   if (!b) return;
-  const phone = extractPhone(b.contact);
 
   modalBody.innerHTML = `
     <img class="modal-hero-img" src="${esc(b.image || DEFAULT_IMAGE)}" alt="${esc(b.name)}">
@@ -177,10 +164,8 @@ function openDetails(id) {
         <p><strong>Rating:</strong> ★ ${formatRating(b.ratings)} / 5</p>
         <p><strong>Curfew:</strong> ${esc(b.curfew)}</p>
         <p><strong>Amenities:</strong> ${esc(b.amenities.join(", ") || "None listed")}</p>
-        <p><strong>Contact:</strong> ${esc(b.contact)}</p>
       </div>
       <div class="modal-actions">
-        ${phone ? `<a class="btn-primary" href="tel:${esc(phone)}">Call now</a>` : ""}
         <button type="button" class="btn-secondary" data-action="edit" data-id="${b.id}">Edit</button>
         <button type="button" class="btn-danger" data-action="delete" data-id="${b.id}">Delete</button>
       </div>
@@ -216,7 +201,6 @@ function openEditForm(id) {
   f.price.value = b.price;
   f.curfew.value = b.curfew;
   f.ratings.value = b.ratings;
-  f.contact.value = b.contact;
   f.image.value = b.image || DEFAULT_IMAGE;
   setAmenityBoxes(b.amenities);
   formTitle.textContent = "Edit boarding house";
@@ -239,12 +223,11 @@ form.addEventListener("submit", async (e) => {
     type: f.type.value,
     price: parseFloat(f.price.value),
     curfew: f.curfew.value.trim() || "None",
-    ratings: Math.min(5, Math.max(0, parseFloat(f.ratings.value) || 0)),
-    contact: f.contact.value.trim(),
+    ratings: Number(f.ratings.value),
     amenities: amenityBoxes.filter((cb) => cb.checked).map((cb) => cb.value),
     image: f.image.value.trim() || DEFAULT_IMAGE,
   };
-  if (!payload.name || !payload.location || !(payload.price >= 0)) return;
+  if (!payload.name || !payload.location || !(payload.price > 0)) return;
 
   const id = f.id.value ? Number(f.id.value) : null;
   saveBtn.disabled = true;
@@ -321,9 +304,7 @@ searchInput.addEventListener("input", refreshDebounced);
 priceFilter.addEventListener("input", refreshDebounced);
 typeFilter.addEventListener("change", refresh);
 sortSelect.addEventListener("change", refresh);
-$("reset-btn").addEventListener("click", resetFilters);
 
-$("open-add-btn").addEventListener("click", openAddForm);
 $("open-add-nav").addEventListener("click", openAddForm);
 $("close-form-modal").addEventListener("click", closeForm);
 $("cancel-form-btn").addEventListener("click", closeForm);

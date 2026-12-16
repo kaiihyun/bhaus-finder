@@ -211,7 +211,6 @@ font: 0.92rem var(--font-body); color: var(--ink); background: #fff;
         .form-row { flex-direction: column; }
   .checkbox-grid { grid-template-columns: 1fr; }
   .filter-bar { grid-template-columns: 1fr; }
-  .nav-cta { display: none; }
   .results-actions { width: 100%; }
   .results-actions button { flex: 1; }
         }
