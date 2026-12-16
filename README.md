@@ -2,5 +2,5 @@ to run:
 
 pip install fastapi uvicorn
 
-uvicorn main:app --reload
-python -m uvicorn main:app --reload
+python -m uvicorn main:app --reload --port 8000
+python -m http.server 5500
